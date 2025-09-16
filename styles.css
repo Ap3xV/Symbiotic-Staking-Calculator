@@ -1,0 +1,51 @@
+:root{
+  --bg:#071019;
+  --panel:#0b1622;
+  --muted:#9aa7b2;
+  --neon1:#7c3cff;
+  --neon2:#00d4ff;
+  --glass: rgba(255,255,255,0.03);
+  --radius:16px;
+  font-family: Inter, sans-serif;
+}
+
+body{
+  margin:0;
+  background: var(--bg);
+  color:#e6f0f6;
+  padding:24px;
+}
+
+/* Layout */
+.app{max-width:1100px;margin:auto;display:flex;flex-direction:column;gap:18px;}
+.header{display:flex;justify-content:space-between;align-items:center;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--radius);}
+.logo{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:conic-gradient(rgba(124,60,255,0.12), rgba(0,212,255,0.08));color:var(--neon1);font-size:24px;}
+.subtitle{color:var(--muted);font-size:12px;}
+.controls{display:flex;gap:10px;}
+
+/* Panels */
+.content{display:grid;grid-template-columns:1fr 420px;gap:18px;}
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:14px;}
+.input-row{display:flex;gap:8px;align-items:center;margin-top:8px;}
+input, select{background:var(--glass);border:1px solid rgba(255,255,255,0.1);padding:8px;border-radius:10px;color:inherit;}
+input[type="range"]{accent-color:var(--neon1);}
+.value{font-weight:700;font-size:20px;}
+.breakdown-list{max-height:200px;overflow:auto;padding:8px;background:rgba(255,255,255,0.02);border-radius:10px;}
+
+/* Buttons */
+.btn{background:var(--neon1);border:none;padding:8px 14px;border-radius:10px;color:#fff;cursor:pointer;}
+.btn.ghost{background:transparent;border:1px solid var(--neon2);color:var(--neon2);}
+.icon-btn{background:transparent;border:none;color:var(--neon2);cursor:pointer;}
+
+/* Chart */
+.chart-wrap{margin-top:12px;}
+canvas{max-width:100%;height:260px;}
+
+/* Footer */
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:6px;}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);opacity:0;pointer-events:none;transition:.2s;}
+.modal[aria-hidden="false"]{opacity:1;pointer-events:auto;}
+.modal-content{background:#0b1622;padding:20px;border-radius:12px;color:var(--muted);}
+.close{position:absolute;top:20px;right:20px;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}

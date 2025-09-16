@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Symbiotic Staking Reward Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">⟡</div>
+        <div>
+          <h1>Symbiotic Staking Calculator</h1>
+          <p class="subtitle">Estimate restaking rewards for decentralized returns</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="helpBtn" class="icon-btn" title="Help">?</button>
+        <button id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Inputs -->
+      <section class="panel inputs">
+        <h2>Inputs</h2>
+
+        <label>Cryptocurrency
+          <select id="currency">
+            <option>ETH</option>
+            <option>SYM</option>
+            <option>USD</option>
+          </select>
+        </label>
+
+        <label>Stake amount
+          <div class="input-row">
+            <input id="amount" type="number" min="0" step="any" value="1" />
+            <input id="amountRange" type="range" min="0" max="1000" step="0.1" value="1" />
+          </div>
+        </label>
+
+        <label>Staking duration
+          <div class="input-row">
+            <input id="duration" type="number" min="1" step="1" value="30" />
+            <select id="durationUnit">
+              <option value="days">Days</option>
+              <option value="months">Months</option>
+              <option value="years">Years</option>
+            </select>
+          </div>
+        </label>
+
+        <label>APY (%)
+          <div class="input-row">
+            <input id="apy" type="number" min="0" max="1000" step="0.01" value="12" />
+            <input id="apyRange" type="range" min="0" max="1000" step="0.01" value="12" />
+          </div>
+        </label>
+
+        <label>Compounding frequency
+          <select id="compFreq">
+            <option value="1">Annually (1)</option>
+            <option value="12" selected>Monthly (12)</option>
+            <option value="365">Daily (365)</option>
+            <option value="52">Weekly (52)</option>
+            <option value="8760">Hourly (8760)</option>
+          </select>
+        </label>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="compoundToggle" checked />
+          <span>Use compound interest (uncheck for simple interest)</span>
+        </label>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="showChart" checked />
+          <span>Show growth chart</span>
+        </label>
+
+        <div class="validation" id="validation"></div>
+      </section>
+
+      <!-- Results -->
+      <section class="panel results">
+        <h2>Results</h2>
+        <div class="result-row">
+          <div>
+            <div class="label">Total rewards</div>
+            <div id="totalRewards" class="value">—</div>
+          </div>
+          <div>
+            <div class="label">Final balance</div>
+            <div id="finalBalance" class="value">—</div>
+          </div>
+        </div>
+
+        <div class="result-row">
+          <div>
+            <div class="label">Percentage gain</div>
+            <div id="percentGain" class="value">—</div>
+          </div>
+          <div>
+            <div class="label">Estimated APY</div>
+            <div id="showApy" class="value">—</div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3>Growth breakdown</h3>
+          <div id="breakdownList" class="breakdown-list"></div>
+        </div>
+
+        <div class="actions">
+          <button id="downloadSummary" class="btn">Download Summary</button>
+        </div>
+
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="growthChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Made for <strong>@symbioticfi</strong> — Not financial advice.</small>
+    </footer>
+  </div>
+
+  <!-- Help modal -->
+  <div id="helpModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="helpClose">&times;</button>
+      <h2>About restaking and APY</h2>
+      <p><strong>Restaking</strong> means reusing earned rewards to increase staked amount. 
+         <strong>APY</strong> is the annual percentage yield including compounding.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
